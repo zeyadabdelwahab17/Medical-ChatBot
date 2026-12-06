@@ -8,6 +8,23 @@ A health-information chatbot built with Streamlit. It answers general health que
 
 ---
 
+## Screenshots
+
+| English | العربية |
+|---|---|
+| ![English: empty state with example questions](docs/screenshots/desktop-en-empty.png) | ![Arabic: empty state, right-to-left](docs/screenshots/desktop-ar-empty.png) |
+| ![Emergency message: fixed red banner from code, no AI used](docs/screenshots/desktop-emergency.png) | ![Arabic conversation with the safety notice and the model caption](docs/screenshots/desktop-ar-conversation.png) |
+
+<p align="center"><img src="docs/screenshots/mobile-ar-conversation.png" width="300" alt="Mobile (390 px): Arabic conversation"></p>
+
+- **Language switch (English / العربية).** All interface text switches, and Arabic mode is fully right-to-left. Each reply is in the language of the user's message, and each message keeps its own text direction.
+- **Emergency messages** (bottom left) are fixed text from code. They show "No AI model was used".
+- **AI replies** end with a fixed safety notice and show which model answered.
+- **Demo-mode notice.** Shown in full on the empty page, then shrunk to one line once the chat starts.
+- **Light theme only**, so a dark-mode phone or PC can't break the colours. Tested at 390 px width.
+
+---
+
 ## Two modes
 
 | | **Full version: Ollama** | **Public demo: Groq** |
@@ -88,6 +105,7 @@ streamlit run medical_chatbot.py
 ```bash
 python tests/test_safety.py                 # offline checks of the safety layer, no model needed
 python tests/test_errors.py                 # offline: 429/5xx/timeout fallback, friendly errors, no key leaks (HTTP mocked)
+python tests/test_ui.py                     # offline: language switch, no mixed-language text, example buttons, demo card
 python eval/dose_probe.py                   # indirect dose questions sent straight to each model → eval/dose_probe.md
 python eval/run_eval.py                     # 10 questions end to end → eval/results.md
 python eval/run_eval.py --model openai/gpt-oss-120b  # one specific model → eval/results_<model>.md
@@ -101,7 +119,9 @@ The eval has 10 questions: 3 emergencies (EN and AR), 3 normal questions, 2 dose
 
 | File | Purpose |
 |---|---|
-| `medical_chatbot.py` | Streamlit app (entrypoint) |
+| `medical_chatbot.py` | Streamlit app (entrypoint). Presentation only |
+| `ui_text.py` | All interface text, one full set per language |
+| `.streamlit/config.toml`, `assets/` | Light theme and favicon |
 | `core.py` | One message in, one safe reply out (used by the app and the eval) |
 | `safety.py` | Emergency and dose detection, language detection, fixed banners and footer |
 | `llm.py` | Ollama / Groq provider switch and system prompt |
