@@ -2,7 +2,7 @@
 
 A health-information chatbot built with Streamlit. It answers general health questions in **English or Arabic**, with **safety checks written in code**, not left to the AI.
 
-> **Live demo:** _coming soon — `https://<your-app>.streamlit.app`_
+> **Live demo:** [medical-chatbot-demo.streamlit.app](https://medical-chatbot-demo.streamlit.app/)
 >
 > ⚠️ This is an educational project. It is **not** a doctor, it **never diagnoses**, and it **never gives medication doses**. In an emergency in Egypt, call **123**.
 
